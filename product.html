@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product | Mudassir Zia Premium Shop</title>
+  <script>(function(){var t=localStorage.getItem("mz-theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader">
+    <div class="page-loader__logo">Mudassir Zia <span style="color:var(--color-accent-light)">Premium Shop</span></div>
+    <div class="page-loader__percent">0%</div>
+    <div class="page-loader__bar"><div class="page-loader__progress"></div></div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">Mudassir Zia <span>Premium Shop</span></a>
+      <nav class="header__nav">
+        <a href="index.html">Shop</a>
+        <a href="index.html#about">About</a>
+        <a href="index.html#contact">Contact</a>
+        <a href="orders.html">Orders</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn-icon theme-toggle" aria-label="Toggle theme"></button>
+        <a href="auth.html" class="btn btn-ghost btn-sm auth-btn">Sign In</a>
+        <button class="btn-icon header__cart-btn" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+          </svg>
+          <span class="badge cart-count" style="display:none">0</span>
+        </button>
+        <button class="btn-icon mobile-menu-btn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav">
+    <a href="index.html">Shop</a>
+    <a href="index.html#about">About</a>
+    <a href="index.html#contact">Contact</a>
+    <a href="orders.html">Orders</a>
+  </nav>
+
+  <main class="product-detail">
+    <div class="container" style="padding:6rem 0;text-align:center">
+      <div class="spinner" style="margin:0 auto"></div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <div class="cart-overlay"></div>
+  <aside class="cart-drawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close btn-icon" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total"><span>Total:</span><span class="cart-total-amount">$0.00</span></div>
+      <a href="checkout.html" class="btn btn-primary" style="width:100%;text-align:center">Proceed to Checkout</a>
+    </div>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="js/product-page.js"></script>
+</body>
+</html>

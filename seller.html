@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard | Mudassir Zia Premium Shop</title>
+  <script>
+    (function(){var t=localStorage.getItem("mz-theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader">
+    <div class="page-loader__logo">Mudassir Zia <span style="color:var(--color-accent-light)">Premium Shop</span></div>
+    <div class="page-loader__percent">0%</div>
+    <div class="page-loader__bar"><div class="page-loader__progress"></div></div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">Mudassir Zia <span>Premium Shop</span></a>
+      <nav class="header__nav">
+        <a href="index.html">Shop</a>
+        <a href="seller.html" class="active">Dashboard</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn-icon theme-toggle" aria-label="Toggle theme"></button>
+        <a href="auth.html" class="btn btn-ghost btn-sm auth-btn">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div class="container">
+      <div class="dashboard__header">
+        <div>
+          <h1 class="section-title">Seller Dashboard</h1>
+          <p style="color:var(--color-text-muted)">Manage your products and inventory</p>
+          <p class="firebase-status" style="color:var(--color-text-dim);font-size:0.85rem;margin-top:0.35rem"></p>
+        </div>
+        <a href="index.html" class="btn btn-secondary">View Store</a>
+      </div>
+
+      <form class="product-form" id="product-form">
+        <div class="form-group">
+          <label for="p-name">Product Name</label>
+          <input type="text" id="p-name" name="name" class="form-input" required />
+        </div>
+        <div class="form-group">
+          <label for="p-category">Category</label>
+          <select id="p-category" name="category" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label for="p-price">Price ($)</label>
+          <input type="number" id="p-price" name="price" class="form-input" step="0.01" min="0" required />
+        </div>
+        <div class="form-group">
+          <label for="p-stock">Stock</label>
+          <input type="number" id="p-stock" name="stock" class="form-input" min="0" required />
+        </div>
+        <div class="form-group full-width">
+          <label for="p-image">Image URL</label>
+          <input type="url" id="p-image" name="image" class="form-input" placeholder="https://images.unsplash.com/..." />
+        </div>
+        <div class="form-group full-width">
+          <label for="p-desc">Description</label>
+          <textarea id="p-desc" name="description" class="form-textarea" required></textarea>
+        </div>
+        <div class="form-group full-width">
+          <button type="submit" class="btn btn-primary btn-submit">Add Product</button>
+        </div>
+      </form>
+
+      <h2 style="font-family:var(--font-display);margin-bottom:1rem">Your Products</h2>
+      <div class="seller-products"></div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="js/seller-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Mudassir Zia Premium Shop - Modern eCommerce with curated products for home, tech, and lifestyle." />
+  <title>Mudassir Zia | Premium Smart Home Shop</title>
+  <script>
+    (function () {
+      var theme = localStorage.getItem("mz-theme") || "dark";
+      document.documentElement.setAttribute("data-theme", theme);
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <script>
+    if (location.protocol === "file:") {
+      document.write(
+        '<div style="font-family:system-ui,sans-serif;max-width:520px;margin:4rem auto;padding:2rem;background:#16161f;color:#f5f5f7;border-radius:16px;border:1px solid #333">' +
+        "<h1 style='margin-bottom:1rem'>Local server required</h1>" +
+        "<p style='color:#9ca3af;line-height:1.7;margin-bottom:1rem'>This site uses JavaScript modules. Browsers block them when you open <code>index.html</code> directly from your folder (<code>file://</code>).</p>" +
+        "<p style='color:#9ca3af;line-height:1.7;margin-bottom:1.5rem'><strong>Fix:</strong> Run a local server, then open the URL it prints (e.g. <code>http://localhost:3000</code>).</p>" +
+        "<pre style='background:#0a0a0f;padding:1rem;border-radius:8px;overflow:auto;font-size:0.85rem'>cd \"C:\\Users\\DELL\\Desktop\\Ecomrece 2\"\nnpx serve</pre>" +
+        "<p style='color:#9ca3af;margin-top:1rem;font-size:0.9rem'>Or double-click <code>start.bat</code> in this project folder.</p></div>"
+      );
+      throw new Error("file protocol");
+    }
+  </script>
+  <!-- Page Loader -->
+  <div class="page-loader">
+    <div class="page-loader__logo">Mudassir Zia <span style="color:var(--color-accent-light)">Premium Shop</span></div>
+    <div class="page-loader__percent">0%</div>
+    <div class="page-loader__bar"><div class="page-loader__progress"></div></div>
+  </div>
+
+  <!-- Header -->
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">Mudassir Zia <span>Premium Shop</span></a>
+      <nav class="header__nav">
+        <a href="index.html" class="active">Shop</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+        <a href="orders.html">Orders</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn-icon theme-toggle" aria-label="Toggle theme"></button>
+        <a href="auth.html" class="btn btn-ghost btn-sm auth-btn">Sign In</a>
+        <button class="btn-icon header__cart-btn" aria-label="Open cart">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 002 1.61h9.72a2 2 0 002-1.61L23 6H6"/>
+          </svg>
+          <span class="badge cart-count" style="display:none">0</span>
+        </button>
+        <button class="btn-icon mobile-menu-btn" aria-label="Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Nav -->
+  <nav class="mobile-nav">
+    <a href="index.html">Shop</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+    <a href="orders.html">Orders</a>
+    <a href="auth.html">Sign In</a>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true"></div>
+      <div class="hero__overlay" aria-hidden="true"></div>
+      <div class="container hero__content">
+        <p class="hero__label">Shop</p>
+        <h1>Give All You Need</h1>
+        <div class="hero__search">
+          <div class="search-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="search" class="search-input" placeholder="Search products by name..." aria-label="Search products" autocomplete="off" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Shop -->
+    <section class="shop" id="shop">
+      <div class="container">
+        <button class="btn btn-secondary mobile-filter-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:0.5rem">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+          </svg>
+          Filter Categories
+        </button>
+        <div class="shop-layout">
+          <aside class="sidebar">
+            <h3 class="sidebar__title">Category</h3>
+            <ul class="category-list"></ul>
+          </aside>
+          <div class="shop-main">
+            <div class="shop-search-bar">
+              <div class="search-box">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+                </svg>
+                <input type="search" class="search-input shop-search-input" placeholder="Search by product name..." aria-label="Filter products" autocomplete="off" />
+              </div>
+            </div>
+            <div class="products-header">
+              <p class="products-count">Loading products...</p>
+              <select class="sort-select" aria-label="Sort products">
+                <option value="default">Sort: Default</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="name">Name A-Z</option>
+              </select>
+            </div>
+            <div class="products-grid"></div>
+            <nav class="pagination" aria-label="Product pagination"></nav>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommendations -->
+    <section class="recommendations">
+      <div class="container">
+        <div class="recommendations__header">
+          <h2 class="section-title">Explore our recommendations</h2>
+        </div>
+        <div class="recommendations__grid"></div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+      <div class="container about__grid">
+        <div class="about__content">
+          <h2 class="section-title">About Mudassir Zia Premium Shop</h2>
+          <p>Welcome to a modern eCommerce destination where quality meets convenience. We curate premium products across home, tech, lifestyle, and more — delivering an exceptional shopping experience from browse to checkout.</p>
+          <p>Founded with a passion for smart living and customer satisfaction, our platform connects buyers with trusted sellers offering real-time product updates and seamless order management.</p>
+          <div class="about__stats">
+            <div class="stat-item">
+              <div class="stat-item__value">150+</div>
+              <div class="stat-item__label">Products</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item__value">40+</div>
+              <div class="stat-item__label">Categories</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-item__value">4.8★</div>
+              <div class="stat-item__label">Avg Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="about__visual">
+          <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=800" alt="Modern shopping experience" loading="lazy" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+      <div class="container">
+        <div style="text-align:center;margin-bottom:3rem">
+          <h2 class="section-title">Get In Touch</h2>
+          <p class="section-subtitle" style="margin:0.75rem auto 0">Have a question or need assistance? We're here to help.</p>
+        </div>
+        <div class="contact__grid">
+          <div class="contact__info">
+            <div class="contact-card">
+              <div class="contact-card__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <h4>Email</h4>
+                <a href="mailto:ziamudassir17@gmail.com">ziamudassir17@gmail.com</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+              </div>
+              <div>
+                <h4>Phone</h4>
+                <a href="tel:03705140238">03705140238</a>
+              </div>
+            </div>
+            <div class="contact-card">
+              <div class="contact-card__icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <h4>Owner</h4>
+                <p>Mudassir Zia</p>
+              </div>
+            </div>
+          </div>
+          <form class="contact__form" id="contact-form">
+            <div class="form-group">
+              <label for="contact-name">Your Name</label>
+              <input type="text" id="contact-name" name="name" class="form-input" required placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="contact-email">Email Address</label>
+              <input type="email" id="contact-email" name="email" class="form-input" required placeholder="you@email.com" />
+            </div>
+            <div class="form-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="message" class="form-textarea" required placeholder="How can we help you?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="footer"></div>
+
+  <!-- Cart Drawer -->
+  <div class="cart-overlay"></div>
+  <aside class="cart-drawer">
+    <div class="cart-drawer__header">
+      <h3 class="cart-drawer__title">Your Cart</h3>
+      <button class="cart-drawer__close btn-icon" aria-label="Close cart">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="cart-drawer__body"></div>
+    <div class="cart-drawer__footer">
+      <div class="cart-total">
+        <span>Total:</span>
+        <span class="cart-total-amount">$0.00</span>
+      </div>
+      <button class="btn btn-primary btn-checkout" style="width:100%">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <!-- Mobile Filter Drawer -->
+  <div class="cart-overlay filter-overlay"></div>
+  <aside class="filter-drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+      <h3 class="sidebar__title" style="margin:0;border:none;padding:0">Category</h3>
+      <button class="filter-close btn-icon" aria-label="Close filters">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <ul class="category-list"></ul>
+  </aside>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>gsap.registerPlugin(ScrollTrigger);</script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

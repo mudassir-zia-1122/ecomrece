@@ -1,0 +1,143 @@
+@media (max-width: 1024px) {
+  .shop-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    display: none;
+  }
+
+  .mobile-filter-btn {
+    display: flex;
+  }
+
+  .about__grid,
+  .contact__grid,
+  .product-detail__grid,
+  .checkout__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .product-detail__gallery {
+    position: static;
+  }
+
+  .product-form {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  :root {
+    --header-height: 64px;
+  }
+
+  .hero {
+    min-height: 300px;
+    padding-top: calc(var(--header-height) + 1.5rem);
+  }
+
+  .hero__search .search-box input {
+    font-size: 0.95rem;
+    padding: 0.85rem 0.85rem 0.85rem 2.75rem;
+  }
+
+  .header__nav {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .hero {
+    padding-top: calc(var(--header-height) + 2rem);
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.85rem;
+  }
+
+  .product-card__actions {
+    grid-template-columns: 1fr 1fr;
+    gap: 0.4rem;
+  }
+
+  .product-card .btn-card-add,
+  .product-card .btn-card-buy {
+    min-height: 44px;
+    font-size: 0.8rem;
+  }
+
+  .about__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__bottom {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .checkout-card {
+    padding: 1.25rem;
+  }
+
+  .auth-card,
+  .dashboard-card {
+    padding: 1.5rem;
+  }
+
+  .dashboard__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .seller-product-row {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .header__logo {
+    font-size: 0.95rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .product-card__body {
+    padding: 0.75rem;
+  }
+
+  .product-card__title {
+    font-size: 0.82rem;
+  }
+
+  .product-card__price {
+    font-size: 1rem;
+  }
+
+  .cart-drawer {
+    width: 100vw;
+  }
+
+  .pagination button {
+    min-width: 36px;
+    height: 36px;
+    font-size: 0.8rem;
+  }
+}

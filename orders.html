@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Orders | Mudassir Zia Premium Shop</title>
+  <script>(function(){var t=localStorage.getItem("mz-theme")||"dark";document.documentElement.setAttribute("data-theme",t);})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/components.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/responsive.css" />
+</head>
+<body>
+  <div class="page-loader">
+    <div class="page-loader__logo">Mudassir Zia <span style="color:var(--color-accent-light)">Premium Shop</span></div>
+    <div class="page-loader__percent">0%</div>
+    <div class="page-loader__bar"><div class="page-loader__progress"></div></div>
+  </div>
+
+  <header class="header">
+    <div class="container header__inner">
+      <a href="index.html" class="header__logo">Mudassir Zia <span>Premium Shop</span></a>
+      <nav class="header__nav">
+        <a href="index.html">Shop</a>
+        <a href="orders.html" class="active">Orders</a>
+      </nav>
+      <div class="header__actions">
+        <button type="button" class="btn-icon theme-toggle" aria-label="Toggle theme"></button>
+        <a href="auth.html" class="btn btn-ghost btn-sm auth-btn">Sign In</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="dashboard">
+    <div class="container">
+      <h1 class="section-title" style="margin-bottom:2rem">My Orders</h1>
+      <div class="orders-list">
+        <div class="spinner" style="margin:2rem auto"></div>
+      </div>
+    </div>
+  </main>
+
+  <div id="footer"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script type="module" src="js/orders-page.js"></script>
+</body>
+</html>
